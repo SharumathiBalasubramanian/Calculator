@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--css link-->
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator</title>
+</head>
+<body>
+    <!--Display-->
+    <div class ="container">
+   <div class ="Calculator">
+    <input type="text" placeholder="0" id="Display"value="0"/>
+<!--Calculator Buttons-->
+ <button onclick="clearDisplay()" style="background-color:red"> c</button>
+ <button onclick="deleteDisplay()"  style="background-color:blue">Del</button>
+ <button onclick="displayOutput('(')">(</button>
+ <button onclick="displayOutput(')')">) </button>
+<button onclick="squareRoot()">√</button>
+<button onclick="cubeRoot()">∛</button>
+<button onclick="power()">x^y</button>
+ <button onclick="displayOutput('/')" style="background-color:orange">/</button>
+ <button onclick="displayOutput('9')">9</button>
+ <button onclick="displayOutput('8')">8</button>
+ <button onclick="displayOutput('7')">7</button>
+ <button onclick="displayOutput('*')" style="background-color:orange">*</button>
+ <button onclick="displayOutput('6')">6</button>
+ <button onclick="displayOutput('5')">5</button>
+ <button onclick="displayOutput('4')">4</button>
+ <button onclick="displayOutput('-')"style="background-color:orange">-</button>
+ <button onclick="displayOutput('3')">3</button>
+ <button onclick="displayOutput('2')">2</button>
+ <button onclick="displayOutput('1')">1</button>
+ <button onclick="displayOutput('+')"style="background-color:orange">+</button>
+ <button onclick="displayOutput('.')">.</button>
+ <button onclick="displayOutput('0')">0</button>
+ <button onclick="equal()" class="Equal">=</button>
+    </div>
+    </div>
+    <!--JavaScript-->
+    <script>
+ //variable declare
+        let Expression ="";
+        const Display = document.getElementById("Display");   
+// display the values on the displayscreen
+function displayOutput(input) {
+  Expression += input;
+  Display.value=Expression;
+}
+// equal 
+function equal(){
+    try {
+        Expression = eval(Expression);
+        Display.value = Expression;
+    } catch {
+        Display.value = "Error";
+    }
+}
+// for clear the numbers
+function clearDisplay(){
+    Expression = "";
+    Display.value = "";
+}
+// Script for delete process
+function deleteDisplay(){
+    Expression = Expression.slice(0, -1);
+    Display.value = Expression;
+}
+//  for squareroot function
+function squareRoot() {
+    Expression = Math.sqrt(eval(Expression)).toString();
+    Display.value = Expression;
+}
+//  for cuberoot function
+function cubeRoot() {
+    Expression = Math.cbrt(eval(Expression)).toString();
+    Display.value = Expression;
+}
+//  for power function
+function power() {
+    Expression += "**";
+    Display.value = Expression;
+}
+  </script>
+</body>
+</html>
